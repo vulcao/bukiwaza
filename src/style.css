@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Paleta extraída do logotipo do Aikido Belém Shikanai */
+@theme {
+  --color-bg: #ffffff;       /* fundo do logotipo */
+  --color-surface: #eef7fb;  /* cartões e botões */
+  --color-fg: #0f1720;       /* texto (preto do logotipo) */
+  --color-muted: #4a5b68;    /* texto secundário */
+  --color-navy: #0d3570;     /* azul-marinho da estrela */
+  --color-brand: #0a7ea6;    /* azul das pétalas (bordas, foco) */
+  --color-ring: #0da6cd;     /* azul vivo das pétalas (contador) */
+  --color-alert: #b30f0a;    /* vermelho do disco */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.ring-progress {
+  transition: stroke 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

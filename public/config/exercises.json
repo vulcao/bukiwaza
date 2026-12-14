@@ -1,0 +1,141 @@
+{
+  "version": "0.1.1",
+  "credits": "Marcelo Marques Sansei - Shikanai Sansei - Aikikai | Programação: Antônio Vulcão",
+  "weapons": {
+    "espada": {
+      "title": "Aiki-ken Suburi",
+      "button": "Aiki-ken Suburi",
+      "presentation": {
+        "text": "Apresentação da espada",
+        "description": "Cumprimento, saque e início · mão esquerda no tsuba, aguardando",
+        "seconds": 10
+      },
+      "items": [
+        {
+          "name": "Menuchi, primeira forma",
+          "seconds": 8
+        },
+        {
+          "name": "Menuchi, segunda forma",
+          "seconds": 8
+        },
+        {
+          "name": "Menuchi, terceira forma",
+          "seconds": 8
+        },
+        {
+          "name": "Yokomenuchi, primeira forma",
+          "seconds": 6
+        },
+        {
+          "name": "Yokomenuchi, segunda forma",
+          "seconds": 8
+        },
+        {
+          "name": "Tsuki, primeira forma",
+          "seconds": 8
+        },
+        {
+          "name": "Tsuki, segunda forma",
+          "seconds": 8
+        },
+        {
+          "name": "Migi jodan",
+          "seconds": 5
+        },
+        {
+          "name": "Chudan",
+          "seconds": 5
+        },
+        {
+          "name": "Hidari jodan",
+          "seconds": 5
+        },
+        {
+          "name": "Hasso",
+          "description": "Ombros e cotovelos relaxados",
+          "seconds": 5
+        },
+        {
+          "name": "Waki no kamae",
+          "description": "Espada horizontal, corpo a 90°, olhar à frente",
+          "seconds": 5
+        }
+      ]
+    },
+    "bastao": {
+      "title": "Aiki-jo Suburi",
+      "button": "Aiki-jo Suburi",
+      "presentation": {
+        "text": "Apresentação do bastão",
+        "seconds": 8
+      },
+      "items": [
+        {
+          "name": "Chudan tsuki",
+          "description": "Ataque estocada",
+          "seconds": 5
+        },
+        {
+          "name": "Gaeshi tsuki",
+          "description": "Defesa estocada",
+          "seconds": 5
+        },
+        {
+          "name": "Ushiro tsuki",
+          "description": "Estocada para trás",
+          "seconds": 5
+        },
+        {
+          "name": "Tsuki no kamae",
+          "seconds": 4
+        },
+        {
+          "name": "Tsuki jodan gaeshi",
+          "seconds": 8
+        },
+        {
+          "name": "Tsuki gedan gaeshi",
+          "seconds": 8
+        },
+        {
+          "name": "Menuchi, parado",
+          "description": "Ataque frontal como na espada",
+          "seconds": 6
+        },
+        {
+          "name": "Menuchi, deslizando",
+          "description": "Ataque frontal como na espada · 2x para frente, 2x para trás",
+          "seconds": 14
+        },
+        {
+          "name": "Menuchi, andando",
+          "description": "Ataque frontal como na espada · 2x para frente, 2x para trás",
+          "seconds": 14
+        },
+        {
+          "name": "Yokomenuchi, parado",
+          "description": "Ataque diagonal como na espada · com troca de base",
+          "seconds": 8
+        },
+        {
+          "name": "Yokomenuchi, andando",
+          "description": "Ataque diagonal como na espada · 2x para frente, 2x para trás",
+          "seconds": 14
+        },
+        {
+          "name": "Combinação: Menuchi e Ushiro tsuki",
+          "seconds": 10
+        },
+        {
+          "name": "Combinação: Menuchi e Gedan gaeshi",
+          "seconds": 10
+        },
+        {
+          "name": "Combinação: Yokomenuchi e Ushiro tsuki",
+          "seconds": 10
+        }
+      ]
+    }
+  }
+}
