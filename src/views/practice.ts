@@ -10,26 +10,34 @@ interface Slot {
   label: string
   seconds: number
   description?: string
-  /** Posição 1..N entre as formas, ou null na apresentação. */
-  index: number | null
+  kind: 'opening' | 'item' | 'closing'
+  /** Posição 1..N entre as formas (apenas para kind "item"). */
+  index: number
 }
 
 function buildSlots(w: Weapon): Slot[] {
+  const rite = (steps: Weapon['items'] | undefined, kind: 'opening' | 'closing'): Slot[] =>
+    (steps ?? []).map((s) => ({
+      label: s.name,
+      seconds: s.seconds,
+      description: s.description,
+      kind,
+      index: 0,
+    }))
   return [
-    {
-      label: w.presentation.text,
-      seconds: w.presentation.seconds,
-      description: w.presentation.description,
-      index: null,
-    },
+    ...rite(w.opening, 'opening'),
     ...w.items.map((s, i) => ({
       label: s.name,
       seconds: s.seconds,
       description: s.description,
+      kind: 'item' as const,
       index: i + 1,
     })),
+    ...rite(w.closing, 'closing'),
   ]
 }
+
+const COUNTER_LABEL = { opening: 'Abertura', closing: 'Encerramento' } as const
 
 async function requestWakeLock(): Promise<WakeLockSentinel | null> {
   try {
@@ -109,7 +117,8 @@ export function mountPractice(
   async function run() {
     for (const slot of slots) {
       if (ac.signal.aborted) return
-      counter.textContent = slot.index === null ? 'Apresentação' : `Forma ${slot.index} de ${total}`
+      counter.textContent =
+        slot.kind === 'item' ? `Forma ${slot.index} de ${total}` : COUNTER_LABEL[slot.kind]
       name.textContent = slot.label
       desc.textContent = slot.description ?? ''
       speak(slot.label)
