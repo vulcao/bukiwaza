@@ -5,11 +5,13 @@
     "espada": {
       "title": "Aiki-ken Suburi",
       "button": "Aiki-ken Suburi",
-      "presentation": {
-        "text": "Apresentação da espada",
-        "description": "Cumprimento, saque e início · mão esquerda no tsuba, aguardando",
-        "seconds": 10
-      },
+      "opening": [
+        {
+          "name": "Apresentação da espada",
+          "description": "Cumprimento, saque e início · mão esquerda no tsuba, aguardando",
+          "seconds": 10
+        }
+      ],
       "items": [
         {
           "name": "Menuchi, primeira forma",
@@ -61,15 +63,24 @@
           "description": "Espada horizontal, corpo a 90°, olhar à frente",
           "seconds": 5
         }
+      ],
+      "closing": [
+        {
+          "name": "Encerramento da espada",
+          "description": "Guardar a espada e cumprimento final",
+          "seconds": 10
+        }
       ]
     },
     "bastao": {
       "title": "Aiki-jo Suburi",
       "button": "Aiki-jo Suburi",
-      "presentation": {
-        "text": "Apresentação do bastão",
-        "seconds": 8
-      },
+      "opening": [
+        {
+          "name": "Apresentação do bastão",
+          "seconds": 8
+        }
+      ],
       "items": [
         {
           "name": "Chudan tsuki",
@@ -134,6 +145,13 @@
         {
           "name": "Combinação: Yokomenuchi e Ushiro tsuki",
           "seconds": 10
+        }
+      ],
+      "closing": [
+        {
+          "name": "Encerramento do bastão",
+          "description": "Cumprimento final",
+          "seconds": 8
         }
       ]
     }

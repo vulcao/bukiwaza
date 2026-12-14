@@ -9,8 +9,13 @@ export interface Step {
 export interface Weapon {
   title: string
   button: string
-  presentation: { text: string; seconds: number; description?: string }
+  /** Etapas de abertura (ex.: apresentação, cumprimento, saque). */
+  opening?: Step[]
   items: Step[]
+  /** Etapas de encerramento (ex.: guardar a arma, cumprimento final). */
+  closing?: Step[]
+  /** Formato antigo, aceito por compatibilidade: vira a abertura. */
+  presentation?: { text: string; seconds: number; description?: string }
 }
 
 export interface Config {
