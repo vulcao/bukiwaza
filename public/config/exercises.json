@@ -9,66 +9,66 @@
         {
           "name": "Apresentação da espada",
           "description": "Cumprimento, saque e início · mão esquerda no tsuba, aguardando",
-          "seconds": 10
+          "seconds": 20
         }
       ],
       "items": [
         {
           "name": "Menuchi, primeira forma",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Menuchi, segunda forma",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Menuchi, terceira forma",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Yokomenuchi, primeira forma",
-          "seconds": 6
+          "seconds": 30
         },
         {
           "name": "Yokomenuchi, segunda forma",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Tsuki, primeira forma",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Tsuki, segunda forma",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Migi jodan",
-          "seconds": 5
+          "seconds": 20
         },
         {
           "name": "Chudan",
-          "seconds": 5
+          "seconds": 20
         },
         {
           "name": "Hidari jodan",
-          "seconds": 5
+          "seconds": 20
         },
         {
           "name": "Hasso",
           "description": "Ombros e cotovelos relaxados",
-          "seconds": 5
+          "seconds": 20
         },
         {
           "name": "Waki no kamae",
           "description": "Espada horizontal, corpo a 90°, olhar à frente",
-          "seconds": 5
+          "seconds": 20
         }
       ],
       "closing": [
         {
           "name": "Encerramento da espada",
           "description": "Guardar a espada e cumprimento final",
-          "seconds": 10
+          "seconds": 20
         }
       ]
     },
@@ -78,80 +78,80 @@
       "opening": [
         {
           "name": "Apresentação do bastão",
-          "seconds": 8
+          "seconds": 20
         }
       ],
       "items": [
         {
           "name": "Chudan tsuki",
           "description": "Ataque estocada",
-          "seconds": 5
+          "seconds": 30
         },
         {
           "name": "Gaeshi tsuki",
           "description": "Defesa estocada",
-          "seconds": 5
+          "seconds": 30
         },
         {
           "name": "Ushiro tsuki",
           "description": "Estocada para trás",
-          "seconds": 5
+          "seconds": 30
         },
         {
           "name": "Tsuki no kamae",
-          "seconds": 4
+          "seconds": 30
         },
         {
           "name": "Tsuki jodan gaeshi",
-          "seconds": 8
+          "seconds": 35
         },
         {
           "name": "Tsuki gedan gaeshi",
-          "seconds": 8
+          "seconds": 35
         },
         {
           "name": "Menuchi, parado",
           "description": "Ataque frontal como na espada",
-          "seconds": 6
+          "seconds": 30
         },
         {
           "name": "Menuchi, deslizando",
           "description": "Ataque frontal como na espada · 2x para frente, 2x para trás",
-          "seconds": 14
+          "seconds": 30
         },
         {
           "name": "Menuchi, andando",
           "description": "Ataque frontal como na espada · 2x para frente, 2x para trás",
-          "seconds": 14
+          "seconds": 30
         },
         {
           "name": "Yokomenuchi, parado",
           "description": "Ataque diagonal como na espada · com troca de base",
-          "seconds": 8
+          "seconds": 30
         },
         {
           "name": "Yokomenuchi, andando",
           "description": "Ataque diagonal como na espada · 2x para frente, 2x para trás",
-          "seconds": 14
+          "seconds": 30
         },
         {
-          "name": "Combinação: Menuchi e Ushiro tsuki",
-          "seconds": 10
+          "name": "Menuchi Ushiro tsuki",
+          "seconds": 30
         },
         {
-          "name": "Combinação: Menuchi e Gedan gaeshi",
-          "seconds": 10
+          "name": "Menuchi Gedan gaeshi",
+          "seconds": 30
         },
         {
-          "name": "Combinação: Yokomenuchi e Ushiro tsuki",
-          "seconds": 10
+          "name": "Yokomenuchi Ushiro tsuki",
+          "seconds": 30
         }
       ],
       "closing": [
         {
           "name": "Encerramento do bastão",
           "description": "Cumprimento final",
-          "seconds": 8
+          "seconds": 20
         }
       ]
     }
