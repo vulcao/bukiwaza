@@ -1,6 +1,6 @@
 import type { Config, Weapon } from '../types'
 import { speak, stopSpeech } from '../speech'
-import { countdown } from '../timer'
+import { countdown, createPauseController } from '../timer'
 import { footer } from './footer'
 
 const R = 45
@@ -80,9 +80,31 @@ export function mountPractice(
         </div>
       </section>
 
+      <div class="mb-4 grid w-full grid-cols-4 gap-2">
+        <button id="prev" type="button" aria-label="Etapa anterior"
+          class="col-span-1 w-full rounded-2xl border border-brand/40 bg-surface px-2 py-4 text-center
+                 font-display text-2xl tracking-wide text-navy active:scale-[0.98] active:bg-brand/15
+                 hover:border-brand focus-visible:outline-2 focus-visible:outline-brand
+                 disabled:cursor-not-allowed disabled:opacity-40 transition">
+          &lt;&lt;
+        </button>
+        <button id="pause" type="button" aria-pressed="false"
+          class="col-span-2 w-full rounded-2xl border border-brand/40 bg-surface px-2 py-4 text-center
+                 font-display text-2xl tracking-wide text-navy active:scale-[0.98] active:bg-brand/15
+                 hover:border-brand focus-visible:outline-2 focus-visible:outline-brand transition">
+          Pausar
+        </button>
+        <button id="prox" type="button" aria-label="Próxima etapa"
+          class="col-span-1 w-full rounded-2xl border border-brand/40 bg-surface px-2 py-4 text-center
+                 font-display text-2xl tracking-wide text-navy active:scale-[0.98] active:bg-brand/15
+                 hover:border-brand focus-visible:outline-2 focus-visible:outline-brand
+                 disabled:cursor-not-allowed disabled:opacity-40 transition">
+          &gt;&gt;
+        </button>
+      </div>
       <button id="finish" type="button"
         class="mx-auto mb-4 w-full max-w-xs rounded-2xl border border-alert bg-alert/10 px-6 py-4
-               text-lg font-medium text-alert active:bg-alert/25 focus-visible:outline-2 focus-visible:outline-brand">
+               font-display text-lg font-medium text-alert active:bg-alert/25 focus-visible:outline-2 focus-visible:outline-brand">
         Finalizar
       </button>
       ${footer(config)}
@@ -94,17 +116,50 @@ export function mountPractice(
   const desc = $('desc')
   const ring = root.querySelector<SVGCircleElement>('#ring')!
   const secs = $('secs')
+  const prev = $<HTMLButtonElement>('prev')
+  const pause = $('pause')
+  const prox = $<HTMLButtonElement>('prox')
   const finish = $('finish')
+  const pauseController = createPauseController()
+
+  pause.addEventListener('click', () => {
+    pauseController.toggle()
+    pause.textContent = pauseController.paused ? 'Continuar' : 'Pausar'
+    pause.setAttribute('aria-pressed', String(pauseController.paused))
+  })
 
   const ac = new AbortController()
+  let activeCountdown: AbortController | null = null
+  let currentIndex = 0
   let lock: WakeLockSentinel | null = null
   void requestWakeLock().then((l) => {
     if (ac.signal.aborted) void l?.release()
     else lock = l
   })
 
+  const updateNavigation = () => {
+    prev.disabled = currentIndex === 0
+    prox.disabled = currentIndex >= slots.length - 1
+  }
+
+  const navigate = (direction: -1 | 1) => {
+    const destination = currentIndex + direction
+    if (destination < 0 || destination >= slots.length || ac.signal.aborted) return
+
+    activeCountdown?.abort()
+    activeCountdown = null
+    currentIndex = destination
+    updateNavigation()
+    void runSlot()
+  }
+
+  prev.addEventListener('click', () => navigate(-1))
+  prox.addEventListener('click', () => navigate(1))
+
   const cleanup = () => {
     ac.abort()
+    activeCountdown?.abort()
+    activeCountdown = null
     stopSpeech()
     void lock?.release()
   }
@@ -114,27 +169,8 @@ export function mountPractice(
     onExit()
   })
 
-  async function run() {
-    for (const slot of slots) {
-      if (ac.signal.aborted) return
-      counter.textContent =
-        slot.kind === 'item' ? `Forma ${slot.index} de ${total}` : COUNTER_LABEL[slot.kind]
-      name.textContent = slot.label
-      desc.textContent = slot.description ?? ''
-      speak(slot.label)
-
-      const done = await countdown(
-        slot.seconds,
-        (remaining, tot) => {
-          ring.style.strokeDashoffset = String(CIRC * (1 - remaining / tot))
-          ring.style.stroke = remaining / tot < 0.25 ? 'var(--color-alert)' : 'var(--color-ring)'
-          secs.textContent = String(Math.ceil(remaining))
-        },
-        ac.signal,
-      )
-      if (!done) return
-    }
-
+  function showCompletion() {
+    pause.hidden = true
     counter.textContent = `${total} de ${total} concluídas`
     name.textContent = 'Série concluída'
     desc.textContent = ''
@@ -145,6 +181,51 @@ export function mountPractice(
     finish.textContent = 'Voltar ao início'
   }
 
-  void run()
+  async function runSlot() {
+    if (ac.signal.aborted) return
+    const slot = slots[currentIndex]
+    if (!slot) {
+      showCompletion()
+      return
+    }
+
+    pause.hidden = false
+    finish.textContent = 'Finalizar'
+    counter.textContent =
+      slot.kind === 'item' ? `Forma ${slot.index} de ${total}` : COUNTER_LABEL[slot.kind]
+    name.textContent = slot.label
+    desc.textContent = slot.description ?? ''
+    secs.textContent = String(slot.seconds)
+    ring.style.strokeDashoffset = '0'
+    ring.style.stroke = 'var(--color-ring)'
+    speak(slot.label)
+
+    const index = currentIndex
+    const slotController = new AbortController()
+    activeCountdown = slotController
+    const done = await countdown(
+      slot.seconds,
+      (remaining, tot) => {
+        ring.style.strokeDashoffset = String(CIRC * (1 - remaining / tot))
+        ring.style.stroke = remaining / tot < 0.25 ? 'var(--color-alert)' : 'var(--color-ring)'
+        secs.textContent = String(Math.ceil(remaining))
+      },
+      slotController.signal,
+      pauseController,
+    )
+
+    if (activeCountdown === slotController) activeCountdown = null
+    if (!done || ac.signal.aborted || currentIndex !== index) return
+    if (index < slots.length - 1) {
+      currentIndex = index + 1
+      updateNavigation()
+      void runSlot()
+      return
+    }
+    showCompletion()
+  }
+
+  updateNavigation()
+  void runSlot()
   return cleanup
 }
